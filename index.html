@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VapeHouse A&C</title>
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    .hidden { display: none; }
+    .section-active { animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+
+    .product-page { padding: 40px 0; }
+    .product-view-content { display: flex; gap: 40px; align-items: flex-start; }
+    .product-images { width: 50%; }
+
+    /* 👇 CONTROL DE TAMAÑO DE IMÁGENES */
+    .pv-main-img,
+    .product-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    /* MINIATURAS */
+    .pv-thumbs { margin-top: 10px; display: flex; gap: 10px; }
+    .pv-thumb { width: 22%; border-radius: 8px; cursor: pointer; transition: .2s; }
+    .pv-thumb:hover { transform: scale(1.05); }
+
+    .product-info-box { width: 40%; }
+
+    /* NEÓN PARA REDES */
+    .social-link {
+      color: #00eaff;
+      text-shadow: 0 0 6px #00eaff, 0 0 12px #00eaff, 0 0 22px #00eaff;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .social-link:hover {
+      color: #8b00ff;
+      text-shadow: 0 0 6px #8b00ff, 0 0 12px #8b00ff, 0 0 22px #8b00ff;
+    }
+
+    /* MOVIMIENTO NOSOTROS */
+    #aboutNeonFrame img {
+      animation: floatImg 3s ease-in-out infinite alternate;
+    }
+    @keyframes floatImg {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* SABORES NEON */
+    .flavors {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .flavor-item {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      transition: 0.3s;
+      text-shadow: 0 0 4px #fff, 0 0 8px #fff;
+    }
+    .flavor-mango:hover { color: #FFA500; text-shadow: 0 0 8px #FFA500, 0 0 16px #FFD700; }
+    .flavor-sandia:hover { color: #FF0000; text-shadow: 0 0 8px #FF0000, 0 0 16px #FF6347; }
+    .flavor-uva:hover { color: #800080; text-shadow: 0 0 8px #800080, 0 0 16px #DA70D6; }
+    .flavor-fresa-sandia:hover { color: #FF1493; text-shadow: 0 0 8px #FF1493, 0 0 16px #FF69B4; }
+    .flavor-maracuya:hover { color: #FFFF00; text-shadow: 0 0 8px #FFFF00, 0 0 16px #FFD700; }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container nav-wrapper">
+    <div class="logo-box">
+      <img src="icono.jpeg" class="logo-img">
+      <span class="logo-text">VapeHouse A&C</span>
+    </div>
+
+    <nav class="nav">
+      <a href="#" data-section="productos">Productos</a>
+      <a href="#" data-section="nosotros">Nosotros</a>
+      <a href="#" data-section="contacto">Contacto</a>
+    </nav>
+
+    <button id="cartBtn" class="cart-btn btn-neon">🛒 <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section id="hero" class="hero">
+  <div class="container hero-content">
+    <h1>Bienvenidos a <br><span>VapeHouse A&C</span></h1>
+    <p>Explora nuestros Vapes Exclusivos</p>
+    <a href="#productos" class="btn-main btn-neon">Explorar</a>
+  </div>
+</section>
+
+<section id="productos" class="container products-section">
+  <h2 class="title">Productos Destacados</h2>
+  <div id="productGrid" class="product-grid"></div>
+</section>
+
+<section id="nosotros" class="container about hidden">
+  <h2 class="title">Sobre Nosotros</h2>
+  <p>En VapeHouse A&C somos apasionados por ofrecerte los mejores vapes y accesorios originales del mercado. Nos enfocamos en brindarte
+calidad, variedad y precios accesibles, para que disfrutes al máximo cada puff.
+Nos destacamos por:
+Productos 100% originales y de marcas
+reconocidas.
+Amplia variedad en sabores, modelos y estilos.
+Atención rápida y personalizada.
+Envios a todo el país, con opción de pago
+contra entrega.
+En VapeHouse A&C, combinamos calidad, estilo y confianza en cada producto.
+</p>
+
+  <div class="about-image">
+    <div class="neon-frame" id="aboutNeonFrame">
+      <img src="icono.jpeg" class="neon-img" alt="Nosotros VapeHouse">
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="container contact-section hidden">
+  <h2 class="title">Contáctanos</h2>
+  <ul>
+    <li>
+      Instagram:
+      <a href="https://www.instagram.com/vapehouse_gt" class="social-link" target="_blank">@vapehouse_gt</a>
+    </li>
+    <li>
+      TikTok:
+      <a href="https://www.tiktok.com/@vapehousegt" class="social-link" target="_blank">@vapehousegt</a>
+    </li>
+  </ul>
+</section>
+
+<!-- VISTA PRODUCTO -->
+<section id="productView" class="container hidden product-page">
+  <button id="backToProducts" class="btn-main btn-neon" style="margin-bottom:20px;">⬅ Regresar</button>
+
+  <div class="product-view-content">
+
+    <div class="product-images">
+      <img id="pv-main-img" class="pv-main-img">
+
+      <div class="pv-thumbs">
+        <img id="pv-thumb-1" class="pv-thumb">
+        <img id="pv-thumb-2" class="pv-thumb">
+      </div>
+    </div>
+
+    <div class="product-info-box">
+      <h2 id="pv-title"></h2>
+      <h3 id="pv-price"></h3>
+
+      <div class="qty-controls">
+        <button id="pv-minus">−</button>
+        <span id="pv-qty">1</span>
+        <button id="pv-plus">+</button>
+      </div>
+
+      <button id="pv-addToCart" class="btn-main btn-neon" style="width:100%; margin-top:10px;">
+        Agregar al carrito
+      </button>
+
+      <div id="pv-newTag"></div>
+
+      <div id="pv-description" style="margin-top:20px;"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CARRITO -->
+<div id="cartModal" class="cart-modal">
+  <div class="cart-panel">
+
+    <div class="cart-header">
+      <h3>Tu Carrito</h3>
+      <button id="closeCart" class="btn-neon">✖</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-footer">
+      <strong>Subtotal:</strong>
+      <span id="cartSubtotal">Q0.00</span>
+      <button id="checkoutBtn" class="btn-main btn-neon">Pagar</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const hero = document.getElementById("hero");
+  const sections = {
+    productos: document.getElementById("productos"),
+    nosotros: document.getElementById("nosotros"),
+    contacto: document.getElementById("contacto"),
+    productView: document.getElementById("productView")
+  };
+
+  document.querySelectorAll(".nav a").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const sec = link.dataset.section;
+      Object.values(sections).forEach(s => s.classList.add("hidden"));
+      hero.style.display = sec === "productos" ? "block" : "none";
+      sections[sec].classList.remove("hidden");
+    });
+  });
+
+  const products = [
+    { 
+      id: "p1",
+      title: "Vape Lightrise TB – 18K Puffs",
+      price: 225,
+      soldOut: true,
+      isNew: false,
+      description: `Potente, moderno y diseñado para destacar. Disfruta de una experiencia única con este vape de alto rendimiento y gran estilo.<br><br>
+                    <strong>Características principales:</strong><br>
+                    • 💨 Hasta 18,000 puff de duración: disfruta más tiempo sin recargas.<br>
+                    • 💡 Pantalla digital: muestra batería y modo activo.<br>
+                    • 🚀 Modo Boost: potencia extra para un mayor golpe de sabor.<br>
+                    • 💧 Resistente al agua: ideal para usar en cualquier lugar.<br>
+                    • 🎨 Diseño premium metálico: elegante y ergonómico.<br><br>
+                    Perfecto para quienes buscan calidad, estilo y potencia en un solo vape.`,
+      images: [
+        "https://static.wixstatic.com/media/9e446f_1e1024c87f694ef4bc69bf21a552beae~mv2.jpg",
+        "https://static.wixstatic.com/media/9e446f_ebda5c1a96c6433fb78c7eac72d95b9c~mv2.jpg"
+      ]
+    },
+    { 
+      id: "p2",
+      title: "ENERCNI 18K PUFFS",
+      price: 250,
+      soldOut: false,
+      isNew: false,
+      description: `Características principales:<br>
+                    • 💨 Hasta 18,000 puff de duración: disfruta más tiempo sin recargas.<br>
+                    • 🔋 Batería recargable USB-C, con carga rápida y eficiente.<br>
+                    • 🌈 Pantalla LED inteligente (si aplica) que muestra el nivel de batería y líquido.<br>
+                    • 🔒 Diseño seguro y resistente, con materiales de alta calidad que garantiza durabilidad.<br><br>
+                   El ENERCNI 18K PUFFS combina potencia, estilo y sabor en un solo dispositivo.`,
+      images: [
+        "https://static.wixstatic.com/media/9e446f_c88ead0e1dbc4f51baee12339e0cf87b~mv2.jpg",
+        "https://static.wixstatic.com/media/9e446f_6985007ebc644ddfb78db3edeb36f612~mv2.jpg"
+      ]
+    },
+    { 
+      id: "p3",
+      title: "MOOSEE 5,000 PUFFS",
+      price: 125,
+      soldOut: false,
+      isNew: true,
+      description: `MOOSEE 5,000 PUFFS: sabor suave y compacto, ideal para viajes.`,
+     description: `Características principales:<br>
+                    • 💨 Hasta 5,000 PUFFS de duración.<br>
+                    • 🔋 Batería recargable con carga rápida y eficiente.<br>
+                    • 🎒✨Desechable y facil de transportar.<br>
+                    • 🔒 Diseño seguro y resistente, con materiales de alta calidad que garantiza durabilidad.<br><br>`,
+      images: [
+        "https://mail.google.com/mail/u/0?ui=2&ik=3ccd5ae31d&attid=0.1&permmsgid=msg-a:r6019871886711625202&th=19a7ff82da01094e&view=fimg&fur=ip&permmsgid=msg-a:r6019871886711625202&sz=s0-l75-ft&attbid=ANGjdJ92ikQeMBHHTFt12b32Yo0FBHoKSJJOxdqYwv9n_O__XDZAxDJa5Z_CSG7CLisq7AadHvRfXeJyxF4fI0RhYyCdS0KkogfRQcMPgcbyw_5edVKobRutJ8RRE88&disp=emb&realattid=C1C9A4FE-69F0-4915-96A1-7D212F718E94&zw",
+         "https://mail.google.com/mail/u/0?ui=2&ik=3ccd5ae31d&attid=0.1&permmsgid=msg-a:r6019871886711625202&th=19a7ff82da01094e&view=fimg&fur=ip&permmsgid=msg-a:r6019871886711625202&sz=s0-l75-ft&attbid=ANGjdJ92ikQeMBHHTFt12b32Yo0FBHoKSJJOxdqYwv9n_O__XDZAxDJa5Z_CSG7CLisq7AadHvRfXeJyxF4fI0RhYyCdS0KkogfRQcMPgcbyw_5edVKobRutJ8RRE88&disp=emb&realattid=C1C9A4FE-69F0-4915-96A1-7D212F718E94&zw",
+
+        ]
+    }
+  ];
+
+  let cart = JSON.parse(localStorage.getItem("cart_fs")) || [];
+  const productGrid = document.getElementById("productGrid");
+
+  function notifyOwner(product, quantity) {
+    window.open(`https://www.instagram.com/vapehouse_gt`, "_blank");
+  }
+
+  function renderProducts() {
+    productGrid.innerHTML = "";
+    products.forEach(p => {
+      const card = document.createElement("div");
+      card.classList.add("product-card");
+      card.style.position = "relative";
+      card.innerHTML = `
+        <img src="${p.images[0]}" class="product-img small-img" data-id="${p.id}">
+        <h3 class="title open-product" data-id="${p.id}">${p.title}</h3>
+        <span class="price">Q${p.price}</span>
+        <button class="btn-add btn-neon" data-id="${p.id}">Agregar</button>
+      `;
+      if (p.soldOut) {
+        const btn = card.querySelector(".btn-add");
+        btn.textContent = "AGOTADO";
+        btn.disabled = true;
+        btn.style.background = "gray";
+      }
+      if (p.isNew) {
+        const tag = document.createElement("div");
+        tag.classList.add("tag-new");
+        tag.textContent = "NUEVO";
+        card.appendChild(tag);
+      }
+      card.querySelector(".product-img").onclick = () => openProductView(p.id);
+      card.querySelector(".title").onclick = () => openProductView(p.id);
+      card.querySelector(".btn-add").onclick = () => {
+        addToCart(p.id);
+        notifyOwner(p.title, 1);
+      };
+      productGrid.appendChild(card);
+    });
+  }
+
+  renderProducts();
+
+  let currentProduct = null;
+
+  function openProductView(id) {
+    currentProduct = products.find(p => p.id === id);
+    hero.style.display = "none";
+    Object.values(sections).forEach(s => s.classList.add("hidden"));
+    sections.productView.classList.remove("hidden");
+
+    document.getElementById("pv-main-img").src = currentProduct.images[0];
+    document.getElementById("pv-thumb-1").src = currentProduct.images[0];
+    document.getElementById("pv-thumb-2").src = currentProduct.images[1];
+    document.getElementById("pv-title").textContent = currentProduct.title;
+    document.getElementById("pv-price").textContent = "Q" + currentProduct.price;
+    document.getElementById("pv-qty").textContent = 1;
+
+    const newTagBox = document.getElementById("pv-newTag");
+    newTagBox.innerHTML = "";
+    if (currentProduct.isNew) {
+      const tag = document.createElement("div");
+      tag.classList.add("tag-new");
+      tag.textContent = "NUEVO";
+      newTagBox.appendChild(tag);
+    }
+
+    const btn = document.getElementById("pv-addToCart");
+    if (currentProduct.soldOut) {
+      btn.textContent = "AGOTADO";
+      btn.disabled = true;
+      btn.style.background = "gray";
+    } else {
+      btn.textContent = "Agregar al carrito";
+      btn.disabled = false;
+      btn.style.background = "";
+    }
+
+    document.getElementById("pv-description").innerHTML = `
+      <h3>Descripción:</h3>
+      <p>${currentProduct.description}</p>
+      ${currentProduct.id === "p3" ? `
+        <h3>Sabores:</h3>
+        <div class="flavors">
+          <div class="flavor-item flavor-mango">Mango</div>
+          <div class="flavor-item flavor-sandia">Sandía</div>
+          <div class="flavor-item flavor-uva">Uva</div>
+          <div class="flavor-item flavor-fresa-sandia">Fresa Sandía</div>
+          <div class="flavor-item flavor-maracuya">Maracuyá</div>
+        </div>
+      ` : ""}
+    `;
+  }
+
+  document.getElementById("pv-thumb-1").onclick =
+  document.getElementById("pv-thumb-2").onclick = function() {
+    document.getElementById("pv-main-img").src = this.src;
+  };
+
+  document.getElementById("pv-plus").onclick = () => {
+    let q = parseInt(document.getElementById("pv-qty").textContent);
+    document.getElementById("pv-qty").textContent = q + 1;
+  };
+
+  document.getElementById("pv-minus").onclick = () => {
+    let q = parseInt(document.getElementById("pv-qty").textContent);
+    if (q > 1) document.getElementById("pv-qty").textContent = q - 1;
+  };
+
+  document.getElementById("pv-addToCart").onclick = () => {
+    const qty = parseInt(document.getElementById("pv-qty").textContent);
+    const item = cart.find(i => i.id === currentProduct.id);
+    if (item) item.qty += qty;
+    else cart.push({ ...currentProduct, qty });
+    updateCart();
+    notifyOwner(currentProduct.title, qty);
+    openCart();
+  };
+
+  document.getElementById("backToProducts").onclick = () => {
+    sections.productView.classList.add("hidden");
+    sections.productos.classList.remove("hidden");
+    hero.style.display = "block";
+  };
+
+  function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    const item = cart.find(x => x.id === id);
+    if (item) item.qty++;
+    else cart.push({ ...p, qty: 1 });
+    updateCart();
+  }
+
+  function updateCart() {
+    localStorage.setItem("cart_fs", JSON.stringify(cart));
+    document.getElementById("cartCount").textContent = cart.reduce((a, b) => a + b.qty, 0);
+    renderCartItems();
+  }
+
+  function renderCartItems() {
+    const box = document.getElementById("cartItems");
+    box.innerHTML = "";
+    if (cart.length === 0) {
+      box.innerHTML = "<p>Carrito vacío</p>";
+      document.getElementById("cartSubtotal").textContent = "Q0.00";
+      return;
+    }
+    cart.forEach(i => {
+      const row = document.createElement("div");
+      row.classList.add("cart-row");
+      row.innerHTML = `
+        <span>${i.title}</span>
+        <div class="qty-controls">
+          <button class="qty-btn" data-id="${i.id}" data-action="minus">−</button>
+          <span>${i.qty}</span>
+          <button class="qty-btn" data-id="${i.id}" data-action="plus">+</button>
+        </div>
+        <strong>Q${i.qty * i.price}</strong>
+        <button class="delete-item" data-id="${i.id}">❌</button>
+      `;
+      box.appendChild(row);
+    });
+    const subtotal = cart.reduce((s, i) => s + i.qty * i.price, 0);
+    document.getElementById("cartSubtotal").textContent = "Q" + subtotal;
+  }
+
+  document.getElementById("cartItems").addEventListener("click", (e) => {
+    if (e.target.classList.contains("qty-btn")) {
+      const id = e.target.dataset.id;
+      const action = e.target.dataset.action;
+      const item = cart.find(i => i.id === id);
+      if (action === "plus") item.qty++;
+      if (action === "minus" && item.qty > 1) item.qty--;
+      updateCart();
+    }
+    if (e.target.classList.contains("delete-item")) {
+      const id = e.target.dataset.id;
+      cart = cart.filter(i => i.id !== id);
+      updateCart();
+    }
+  });
+
+  document.getElementById("checkoutBtn").onclick = () => {
+    window.open(`https://www.instagram.com/vapehouse_gt`, "_blank");
+  };
+
+  function openCart() { document.getElementById("cartModal").classList.add("show"); }
+  function closeCart() { document.getElementById("cartModal").classList.remove("show"); }
+
+  document.getElementById("cartBtn").onclick = openCart;
+  document.getElementById("closeCart").onclick = closeCart;
+
+  updateCart();
+</script>
+
+</body>
+</html>
